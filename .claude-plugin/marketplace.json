@@ -1,7 +1,9 @@
 {
   "name": "bagisto-skills",
-  "description": "Bagisto authoring and QA skills: module blog writing, blog fact-checking and SEO, and storefront UI regression comparison.",
-  "owner": { "name": "Webkul" },
+  "description": "Bagisto authoring and QA skills: release-note and module blog writing, blog fact-checking and SEO, storefront UI regression comparison, and end-to-end feature QA with bug reporting.",
+  "owner": {
+    "name": "Webkul"
+  },
   "plugins": [
     {
       "name": "bagisto-blog-update",
@@ -17,6 +19,16 @@
       "name": "bagisto-storefront-ui-comparison",
       "source": "./bagisto-storefront-ui-comparison",
       "description": "Compare the storefront UI of two Bagisto installs and report only genuine visual regressions."
+    },
+    {
+      "name": "bagisto-release-blog",
+      "source": "./bagisto-release-blog",
+      "description": "Write the WordPress release note for a Bagisto version from its CHANGELOG section, and produce its banner and screenshots."
+    },
+    {
+      "name": "bagisto-feature-qa",
+      "source": "./bagisto-feature-qa",
+      "description": "QA a chosen Bagisto section end to end — admin, server-side validation, database and storefront — and document every reproduced defect in bug-report.md."
     }
   ]
 }
