@@ -1,0 +1,54 @@
+# Skills synced down from the Claude cloud account: docx, pptx, xlsx, pdf,
+# skill-creator and the rest. 4.3 MB of someone else's source, rewritten on
+# every sync, and nothing here authors it.
+synced/
+
+# Local Claude state that lands beside the skills.
+.claude/
+.credentials.json
+settings.local.json
+shell-snapshots/
+statsig/
+todos/
+*.bucket-*
+.bucket-*
+
+# What the skills produce when they run: captures, converted images, diffs and
+# reports. The templates that generate them are tracked; the output is not.
+screenshots/
+shots/
+captures/
+diffs/
+out/
+output/
+blog-images/
+bug-report.md
+bag-report.md
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+package-lock.json
+npm-debug.log*
+test-results/
+playwright-report/
+
+# Editors and operating systems
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Scratch
+*.log
+*.tmp
+tmp/
+scratch/
