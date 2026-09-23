@@ -125,13 +125,32 @@ Step 10 - the Yoast pass
 - Splitting sentences can break other checks, so confirm afterwards that no
   three sentences in a row open with the same word.
 
-Step 11 - items only the user can set in Yoast
-- The focus keyphrase.
-- The meta description. Draft one for them, about 150 characters, keyphrase first.
-- The featured image alt text, which Yoast counts but the post body does not hold.
+Step 11 - the three Yoast fields, which live outside the post body
+These are part of the deliverable, not an afterthought. Yoast scores them, and
+nothing in blog.html carries them, so a post handed over without them is
+unfinished. Write all three out at the end of the reply, each in its own
+copy-paste block, and never make the user ask.
+
+- Focus keyphrase. The version itself, for example "Bagisto v2.4.12". Say what
+  check.py measured for it: occurrences, density, and that no link anchor and
+  no title reuse it.
+
+- Meta description. Draft it; the user should not have to. Under 140
+  characters, so a phone never truncates it, and keyphrase first. Say what the
+  release does, in the same plain words as the post. Measure it rather than
+  guessing, and print the count:
+    awk '{ printf "%3d  %s\n", length($0), $0 }' meta.txt
+  Offer one or two alternatives at the same length when the emphasis could
+  reasonably fall elsewhere.
+
+- Featured image alt text. Yoast counts it, the post body does not hold it.
+  Keyphrase plus what the image shows, for example
+  "Bagisto v2.4.12 release banner".
 
 Finish
 - Run scripts/check.py one last time and report its output.
 - Confirm every changelog entry is represented, and no previous version remains.
 - Confirm each image's declared width and height match the real file.
-- Deliver the blog file, the images, and the meta description to paste.
+- Deliver the blog file, the images, and all three Step 11 fields to paste.
+- Say plainly what you changed outside the blog: demo data seeded, settings
+  written, servers left running, and offer to undo it.
