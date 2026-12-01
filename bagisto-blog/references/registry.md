@@ -1,0 +1,12 @@
+# Blog Registry — shapes/openers used (newest first)
+
+Append one row when a post goes live. New posts must differ in shape, opener AND featured layout from the top two rows. (See SKILL.md Step 0 and [featured-images.md](featured-images.md) for the menus.) Each slug has a folder under `posts/` with its live text and featured card; [posts/index.md](posts/index.md) says what each one is worth reading for.
+
+| Date | Slug (post id) | Shape | Opener | Furniture used | Featured layout |
+|---|---|---|---|---|---|
+| 2026-11-16 | how-we-protect-generative-ai-from-prompt-injection | Deep-dive (the prompt-injection defences, one layer per section) | Provocative question | Bold dek, pull-quote, PHP and text code blocks, bullet lists, FAQ block, end CTA, H2 only | Centered headline over a request window (the dark variant went live) |
+| 2026-11-13 | announcing-eu-omnibus-compliance-in-bagisto (live, pasted by hand) | Feature announcement (Medusa-style: dek, release peg, descriptive headings) | Release/news peg | Quoted law text, worked-example table, command table, code blocks, checklist, H2 + H3 | Card on grid (text left, feature card right) |
+| 2026-11-11 | s3-storage-in-bagisto | Tutorial (the problem, then numbered setup steps and a production checklist) | Direct promise, then pain enumeration | Bold "Step N" paragraphs, three code blocks, FAQ accordion, extensions list, end CTA, H2 only | Split panel |
+| 2026-11-06 | ai-powered-product-search-visual-product-discovery | Comparison / decision (TensorFlow matching against Generative AI), with one real search walked through | Evolution story (categories, then the search box, then images) | Comparison bullets, real keyword list, buyer and merchant benefit lists, setup steps, extensions list, FAQ accordion, end CTA, H2 + H3, no code | Text left, search-result card right, on a dark dotted ground |
+| 2026-11-03 | bagisto-command-palette-find-anything-faster-with-ctrl-k | Feature tour | Plain definition of the feature | Ten screenshots, keyboard table, quick-action list, H2 + H3, no code, end link to the release note | Plain admin screenshot, no brand layout |
+| 2026-10-30 | build-deployment-ready-features-with-bagisto-agent-skills | Problem-led (the bug an assistant writes first, then the fix) | Bold promise | Before-and-after code, install and check commands, extensions list, end CTA, H2 + H3 | Text left, stacked request, code and checks card right, light |

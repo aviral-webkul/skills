@@ -1,0 +1,175 @@
+Today with the help of this article, I will explain to you "<strong>How <a href="https://github.com/bagisto/bagisto" target="_blank" rel="noopener">Bagisto</a> Achieved 90+ Score in Google Core Web Vitals".</strong>
+
+Nowadays, the web is mostly boomed by<a href="https://bagisto.com/en/" target="_blank" rel="noopener"> eCommerce stores.</a> As the number of eCommerce stores increases, this leads to an <strong>increase in competition of google ranking.</strong>
+<p class="wk-highlight-error" style="animation: 2s ease 0s infinite normal none running highlight-pulse;">Yes, you heard right, as the Google algorithm is the main reason. In the latest update, <strong>Google is prioritizing user experience through core web vitals</strong>, which measure a<a href="https://bagisto.com/en/bagisto-optimization-guide/" target="_blank" rel="noopener"> site’s performance.</a></p>
+Now I will talk about the journey of <strong>how Bagisto achieved that milestone</strong>. But before diving into this let's talk of the core web vitals first.
+
+<!--more-->
+<h2>How Bagisto Achieved 90+ Score in Google Core Web Vitals</h2>
+<!--more-->
+<h3>So, What Are Core Web Vitals?</h3>
+<!--more-->
+
+Well, when I first started this thing, I was confused with the performance.
+
+Even not me only everyone seems to get confused but when dive later into this then came to know that it is all about user experiences like when the user lands on the homepage what the best users can see.
+
+Your website core web vital score is based on 3 factors as <strong>Larger Contentful Paint, First Input Delay, and Cumulative Layout Shift.</strong>
+
+As per this thread from <a href="https://developers.google.com/search/blog/2020/11/timing-for-page-experience">Google</a>, they added three new page experience signals that are Largest Contentful Paint (<a href="https://web.dev/lcp/" target="_blank" rel="noopener">LCP</a>), First Input Delay (<a href="https://web.dev/fid/" target="_blank" rel="noopener">FID</a>), and Cumulative Layout Shift (<a href="https://web.dev/cls/" target="_blank" rel="noopener">CLS</a>).
+
+<!--more-->
+
+<img class="aligncenter wp-image-11535" src="https://bagisto.com/wp-content/uploads/2021/08/page-experience-signal-1.png" alt="bagisto-laravel-eCommerce-core-web-vitals" width="960" height="540" />
+<p style="text-align: right;"><a href="https://developers.google.com/search/blog/2020/05/evaluating-page-experience" target="_blank" rel="noopener">Image Credit </a></p>
+<!--more-->
+<ol>
+ 	<li><strong>Largest Contentful Paint</strong> (<a href="https://web.dev/lcp/" target="_blank" rel="noopener">LCP</a>):  It measures the performance of the largest content like text, image, etc. on a web page.</li>
+ 	<li><strong>First Input Delay</strong> (<a href="https://web.dev/fid/" target="_blank" rel="noopener">FID</a>): It measures the user's first interaction with the server response</li>
+ 	<li><strong>Cumulative Layout Shift</strong> (<a href="https://web.dev/cls/" target="_blank" rel="noopener">CLS</a>): It measures the shifting of the blocks otherwise user will get surprised.</li>
+</ol>
+Now you have some basic understanding. Let's see how Bagisto achieved this.
+
+<!--more-->
+<h2>Let's Get Started</h2>
+<!--more-->
+<h3>First Challenge</h3>
+<!--more-->
+
+<strong>The first</strong> challenge which was coming is the CLS (<strong>Cumulative Layout Shift</strong>). Let's talk about the velocity theme in the Bagisto. Here is the first look when users land on this page.<!--more-->
+
+<img class="aligncenter wp-image-11618 size-full" src="https://bagisto.com/wp-content/uploads/2021/08/Selection_001.png" alt="bagisto-laravel-eCommerce-layout-shifting" width="1292" height="638" />
+
+<!--more-->
+If you see the homepage, everything looks fine but in reality, it's not. Now let's load the page again by changing the network speed to Mobile Slow 3G. Here is the first look which appears :
+
+<!--more-->
+
+<img class="aligncenter wp-image-11620 size-large" src="https://bagisto.com/wp-content/uploads/2021/08/Selection_002-1024x476.png" alt="bagisto-laravel-eCommerce-layout-shifting-2" width="1024" height="476" />
+
+<!--more-->
+
+As you got an idea, <strong>how much amount of layout shifting is present.</strong> This is because the material icons are taking huge space before loading.
+
+As you notice in the image there are keys i.e., perm_identity, shopping_cart, campare_arrows, etc which turn into icons later.
+
+To tackle this situation <strong>I just reserved the space for icons and the remaining overflow content is hidden.</strong> Now let's again see the image after reserving and hiding overflow content.
+
+<!--more-->
+
+<img class="aligncenter wp-image-11622 size-large" src="https://bagisto.com/wp-content/uploads/2021/08/Selection_003-1024x502.png" alt="bagisto-laravel-eCommerce-optimising-site-performance " width="1024" height="502" /><!--more-->
+
+As you see the difference<strong>, maximum layout shifting has been removed.</strong> The remaining is just some div blocking shifting which can be easily tackled by giving the explicit width and height.
+
+So that spaces are reserved for the content to load.  Below is the full timeline of how the page loads.
+
+<!--more-->
+
+[video width="408" height="312" mp4="https://bagisto.com/wp-content/uploads/2021/08/A-5fbe3a57762a74ba7bc5651fb83e4ce56ed30cf1.mp4" poster="https://bagisto.com/wp-content/uploads/2021/08/Selection_001.png" loop="true" autoplay="true" preload="auto"][/video]
+
+<!--more-->
+<h3>Second Challenge</h3>
+<p style="text-align: left;"><!--more--></p>
+Now, <strong>the second</strong> challenge is the LCP (<strong>Largest Contentful Paint</strong>), basically, this is the largest block in the viewport which needs to be load faster.
+
+From the block, I want to say the image, videos, or text. <strong>Most of the time the largest content is detected by google</strong> is an image. Still, there are several ways that can be tricked to change the LCP.
+<ul>
+ 	<li><strong>Like placing the text in such a way that its looks bigger than the image</strong></li>
+ 	<li><strong>Or by preloading the large image</strong></li>
+</ul>
+In an earlier version of <a href="https://bagisto.com/en/whats-new-in-bagisto-v1-3-0/" target="_blank" rel="noopener">Bagisto,</a> as you see in the screenshot our <strong>largest content is the banner which is bootstrapped by the carousel.</strong>
+
+And we need to wait for the javascript to load so that carousel gets loaded which increases the load time.
+
+<strong>To handle this situation we have preloaded the first image of the banner.</strong> So that at least content gets filled up. This is how desktop viewport looks like without main javascript loading.
+
+<!--more-->
+
+<img class="aligncenter wp-image-11629 size-large" src="https://bagisto.com/wp-content/uploads/2021/08/Selection_004-1024x485.png" alt="bagisto-laravel-eCommerce-optimising-site-performance " width="1024" height="485" />
+
+<!--more-->
+
+As you see, the <strong>banner image is preloaded and then we started adding the javascript portions.</strong>
+
+Now on desktop, your LCP gets reduced but on<a href="https://bagisto.com/en/laravel-ecommerce-app/" target="_blank" rel="noopener"> mobile</a>, it will be more painful because of google's network throttling.
+
+No matter what you try to do, if you have heavy JS in the footer then your LCP will get increased. The same case is happening with the <a href="https://bagisto.com/en/how-to-configure-velocity-theme-in-bagisto/" target="_blank" rel="noopener">Velocity theme</a> as well. As our JS is very huge.
+<h4>So we split the JS portion into two parts</h4>
+<ul>
+ 	<li>The first one is the main core javascript which is needed to bootstrap the page</li>
+ 	<li>The second one is all the components and plugins which can be load later</li>
+</ul>
+Now<strong> we just filled the viewport of the mobile with static content</strong> and the main core javascript file and then the second file we load on the interaction of the user. This is how it looks on mobile.
+
+<!--more-->
+
+<img class="aligncenter wp-image-11634 size-large" src="https://bagisto.com/wp-content/uploads/2021/08/Selection_005-1024x496.png" alt="bagisto-laravel-eCommerce-optimising-site-performance-desktop-view" width="1024" height="496" /><!--more-->
+
+All the content which you see in the mobile view is static. Now let's <a href="https://bagisto.com/en/laravel-ecommerce-pwa/" target="_blank" rel="noopener">interact with the mobile</a> and see how it reacts.
+
+<!--more-->
+
+<img class="aligncenter wp-image-11635 size-large" src="https://bagisto.com/wp-content/uploads/2021/08/Selection_007-1024x491.png" alt="bagisto-laravel-eCommerce-optimising-site-performance-in-mobile" width="1024" height="491" />
+
+<!--more-->
+
+As you see the enormous load is avoided in starting. But the user needs to pay its cost later.
+
+<!--more-->
+<h3><strong>Third Challenge </strong></h3>
+<!--more-->
+
+From the pay it cost later, here comes our <strong>third</strong> challenge which is lots of images. To handle this situation, we have added an intersection observer for the lazy loading of the images.
+
+So<strong> the user will cost data when the user interacts or pass through the image block.</strong>
+
+<!--more-->
+<h3><strong>Fourth Challenge </strong></h3>
+<!--more-->
+
+<strong>The fourth</strong> challenge we are facing is the too many JS files that are loaded in the footer. If you see the homepage of the velocity theme.
+
+There you will see the <strong>image search component which is a <a href="https://bagisto.com/en/how-bagisto-utilized-tensorflow-js-in-production/" target="_blank" rel="noopener">TensorFlow library</a> and already loaded.</strong>
+
+We have loaded that library on the interaction so that user don't need to load the library if they are not using.
+
+Similarly, we have moved all the JS files to a specific page where it is needed. This will impact your score.
+
+<!--more-->
+<h3><strong>Fifth Challenge</strong></h3>
+<!--more-->
+
+<strong>The fifth</strong> one is the components that are not minified on the homepage. Honestly speaking minification will help you most. <strong>Try to minify your components wherever possible.</strong>
+
+After going through all the phases, we reach the point where our score is not increasing whatever we are trying to do score is fixed.
+
+And we can't do anything on that because it's an existing product so needs to consider the compatibility portion as well.
+
+So here is our <strong>last</strong> challenge i.e. insufficient cache policies in the server end. So<strong> we improved the server cache policies and after that our score slightly increased.</strong>
+
+Below are the scores which we have achieved :
+<ul>
+ 	<li>
+<h4>In desktop</h4>
+</li>
+</ul>
+<!--more-->
+<p data-wp-editing="1"><img class="aligncenter wp-image-11652 size-large" src="https://bagisto.com/wp-content/uploads/2021/08/Screenshot-1024x498.png" alt="bagisto-laravel-eCommerce-optimising-site-performance-in-desktop" width="1024" height="498" /></p>
+<p data-wp-editing="1"><!--more--></p>
+
+<ul>
+ 	<li>
+<h4>In mobile</h4>
+</li>
+</ul>
+<!--more-->
+
+<img class="aligncenter wp-image-11653 size-large" src="https://bagisto.com/wp-content/uploads/2021/08/Screenshot1-1024x503.png" alt="bagisto-laravel-eCommerce-optimising-site-performance-result" width="1024" height="503" />
+
+<!--more-->
+
+Thanks for giving your time and reading my article "<strong>How Bagisto Achieved 90+ Score in Google Core Web Vitals".</strong>
+
+Also for any further query please feel free to reach us at<a href="https://bagisto.uvdesk.com/en/customer/create-ticket/" target="_blank" rel="noopener"> https://bagisto.uvdesk.com/en/customer/create-ticket/</a>
+
+&nbsp;

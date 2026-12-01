@@ -1,0 +1,4 @@
+interface:
+  display_name: "Verify and Close GitLab Issues"
+  short_description: "Retest fixed issues and close them with UI evidence"
+  default_prompt: "Use $gitlab-verify-and-close to verify and close open marketplace issues with the exact fixed label."

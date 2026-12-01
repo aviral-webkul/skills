@@ -1,0 +1,168 @@
+Today with the help of this article, I will explain to you "<strong>How <a href="https://github.com/bagisto/bagisto" target="_blank" rel="noopener">Bagisto</a> Achieved 90+ Score in Google Core Web Vitals".</strong>
+
+Nowadays, the web is booming with<a href="https://bagisto.com/en/" target="_blank" rel="noopener"> eCommerce stores.</a>
+
+As the number of eCommerce stores increases, this leads to an <strong>increase in competition for Google ranking.</strong>
+<p>Yes, you heard right, as the Google algorithm is the main reason.</p>
+<p>In the latest update, <strong>Google is prioritizing user experience through core web vitals</strong>, which measure a<a href="https://bagisto.com/en/bagisto-optimization-guide/" target="_blank" rel="noopener"> site’s performance.</a></p>
+Now I will talk about the journey of <strong>how Bagisto achieved that milestone</strong>. But before diving into this let's talk of the core web vitals first.
+
+<h2>What Are Core Web Vitals?</h2>
+
+<h3>The Three Signals Google Measures</h3>
+
+Well, when I first started this thing, the performance confused me.
+
+Not just me, it seems to confuse everyone at first.
+
+When I dived deeper, I learned that it is all about user experience: what users see when they land on the homepage.
+
+Three factors decide your website's core web vitals score: <strong>Largest Contentful Paint, First Input Delay, and Cumulative Layout Shift.</strong>
+
+As per this thread from <a href="https://developers.google.com/search/blog/2020/11/timing-for-page-experience">Google</a>, they added three new page experience signals.
+
+These are Largest Contentful Paint (<a href="https://web.dev/lcp/" target="_blank" rel="noopener">LCP</a>), First Input Delay (<a href="https://web.dev/fid/" target="_blank" rel="noopener">FID</a>), and Cumulative Layout Shift (<a href="https://web.dev/cls/" target="_blank" rel="noopener">CLS</a>).
+
+<img class="aligncenter wp-image-11535" src="https://bagisto.com/wp-content/uploads/2021/08/page-experience-signal-1.png" alt="Google's page experience signals: the three Core Web Vitals plus mobile-friendliness, HTTPS and no intrusive interstitials" width="960" height="540" />
+<p style="text-align: right;"><a href="https://developers.google.com/search/blog/2020/05/evaluating-page-experience" target="_blank" rel="noopener">Image Credit </a></p>
+
+<ol>
+ 	<li><strong>Largest Contentful Paint</strong> (<a href="https://web.dev/lcp/" target="_blank" rel="noopener">LCP</a>):  It measures the performance of the largest content like text, image, etc. on a web page.</li>
+ 	<li><strong>First Input Delay</strong> (<a href="https://web.dev/fid/" target="_blank" rel="noopener">FID</a>): It measures the user's first interaction with the server response</li>
+ 	<li><strong>Cumulative Layout Shift</strong> (<a href="https://web.dev/cls/" target="_blank" rel="noopener">CLS</a>): It measures how much blocks shift, which would otherwise surprise the user.</li>
+</ol>
+Now you have some basic understanding. Let's see how Bagisto achieved this.
+
+<h2>How Bagisto Improved Its Core Web Vitals</h2>
+
+<h3>First Challenge: Cumulative Layout Shift</h3>
+
+<strong>The first</strong> challenge was CLS (<strong>Cumulative Layout Shift</strong>).
+
+Let's talk about the Velocity theme in Bagisto. Here is the first look when users land on this page.
+
+<img class="aligncenter wp-image-11618 size-full" src="https://bagisto.com/wp-content/uploads/2021/08/Selection_001.png" alt="The Bagisto Velocity theme homepage as a shopper first sees it, with the main banner loaded" width="1292" height="638" />
+
+If you see the homepage, everything looks fine, but in reality, it's not.
+
+Now let's load the page again with the network speed set to Mobile Slow 3G. Here is the first look which appears:
+
+<img class="aligncenter wp-image-11620 size-large" src="https://bagisto.com/wp-content/uploads/2021/08/Selection_002-1024x476.png" alt="The Velocity homepage on a slow 3G connection, showing icon names such as shopping_cart before the icon font loads" width="1024" height="476" />
+
+As you got an idea, <strong>how much amount of layout shifting is present.</strong> This is because the material icons are taking huge space before loading.
+
+As you notice in the image there are keys i.e., perm_identity, shopping_cart, campare_arrows, etc which turn into icons later.
+
+To tackle this situation, <strong>I just reserved the space for icons and hid the remaining overflow content.</strong>
+
+Now let's see the page again after reserving the space and hiding the overflow content.
+
+<img class="aligncenter wp-image-11622 size-large" src="https://bagisto.com/wp-content/uploads/2021/08/Selection_003-1024x502.png" alt="The Velocity homepage on slow 3G after reserving space for the icons, with most of the layout shift removed" width="1024" height="502" />
+
+As you can see, <strong>this removed most of the layout shifting.</strong>
+
+The rest is some div blocks shifting, and giving them an explicit width and height fixes that easily.
+
+That way, the page keeps space for the content before it loads. Below is the full timeline of how the page loads.
+
+[video width="408" height="312" mp4="https://bagisto.com/wp-content/uploads/2021/08/A-5fbe3a57762a74ba7bc5651fb83e4ce56ed30cf1.mp4" poster="https://bagisto.com/wp-content/uploads/2021/08/Selection_001.png" loop="true" autoplay="true" preload="auto"][/video]
+
+<h3>Second Challenge: Largest Contentful Paint</h3>
+Now, <strong>the second</strong> challenge is the LCP (<strong>Largest Contentful Paint</strong>), basically, this is the largest block in the viewport which needs to be load faster.
+
+By block, I mean an image, a video, or text.
+
+<strong>Most of the time, the largest content detected by Google</strong> is an image. Still, a few tricks can change the LCP:
+<ul>
+ 	<li><strong>Like placing the text in such a way that its looks bigger than the image</strong></li>
+ 	<li><strong>Or by preloading the large image</strong></li>
+</ul>
+In an earlier version of <a href="https://bagisto.com/en/whats-new-in-bagisto-v1-3-0/" target="_blank" rel="noopener">Bagisto,</a> as you see in the screenshot, our <strong>largest content is the banner, which the carousel bootstraps.</strong>
+
+And the carousel has to wait for the JavaScript to load, which increases the load time.
+
+<strong>To handle this situation, we have preloaded the first image of the banner</strong>, so that at least the content area fills up.
+
+This is how the desktop viewport looks without the main JavaScript loaded.
+
+<img class="aligncenter wp-image-11629 size-large" src="https://bagisto.com/wp-content/uploads/2021/08/Selection_004-1024x485.png" alt="The Velocity homepage on desktop with the first banner image preloaded before the main JavaScript runs" width="1024" height="485" />
+
+As you see, <strong>we preload the banner image first and then add the JavaScript portions.</strong>
+
+Now on desktop, your LCP drops, but on<a href="https://bagisto.com/en/laravel-ecommerce-app/" target="_blank" rel="noopener"> mobile</a>, it will be more painful because of Google's network throttling.
+
+No matter what you try, heavy JS in the footer will increase your LCP.
+
+The same was happening with the <a href="https://bagisto.com/en/how-to-configure-velocity-theme-in-bagisto/" target="_blank" rel="noopener">Velocity theme</a> as well, as our JS is very large.
+<h4>Splitting the JavaScript into Two Files</h4>
+<ul>
+ 	<li>The first one is the main core JavaScript, which the page needs to bootstrap</li>
+ 	<li>The second one holds all the components and plugins, which can load later</li>
+</ul>
+Now, <strong>we just filled the mobile viewport with static content</strong> and the main core JavaScript file.
+
+The second file loads when the user interacts with the page. This is how it looks on mobile.
+
+<img class="aligncenter wp-image-11634 size-large" src="https://bagisto.com/wp-content/uploads/2021/08/Selection_005-1024x496.png" alt="The Velocity homepage on mobile showing static content, with only the core JavaScript file loaded" width="1024" height="496" />
+
+All the content which you see in the mobile view is static. Now let's <a href="https://bagisto.com/en/laravel-ecommerce-pwa/" target="_blank" rel="noopener">interact with the mobile</a> and see how it reacts.
+
+<img class="aligncenter wp-image-11635 size-large" src="https://bagisto.com/wp-content/uploads/2021/08/Selection_007-1024x491.png" alt="The Velocity homepage on mobile after the shopper interacts and the second JavaScript file loads" width="1024" height="491" />
+
+As you see, the page avoids the enormous load at the start. But the user needs to pay its cost later.
+
+<h3>Third Challenge: Lazy Loading Images</h3>
+
+Paying that cost later brings us to our <strong>third</strong> challenge: lots of images.
+
+To handle this, we added an intersection observer that lazy loads the images.
+
+So<strong> the user will cost data when the user interacts or pass through the image block.</strong>
+
+<h3>Fourth Challenge: Too Many JavaScript Files</h3>
+
+<strong>The fourth</strong> challenge was the many JS files that the footer loads. Look at the homepage of the Velocity theme.
+
+There you will see the <strong>image search component, which uses a <a href="https://bagisto.com/en/how-bagisto-utilized-tensorflow-js-in-production/" target="_blank" rel="noopener">TensorFlow library</a> that the page loads up front.</strong>
+
+We have loaded that library on the interaction so that user don't need to load the library if they are not using.
+
+Similarly, we moved each JS file to the page that needs it. This will impact your score.
+
+<h3>Fifth Challenge: Minification and Server Caching</h3>
+
+<strong>The fifth</strong> challenge is the unminified components on the homepage.
+
+Honestly speaking, minification will help you most. <strong>Try to minify your components wherever possible.</strong>
+
+After going through all the phases, we reached a point where our score stopped increasing, whatever we tried.
+
+And we can't do anything on that because it's an existing product so needs to consider the compatibility portion as well.
+
+So here is our <strong>last</strong> challenge: insufficient cache policies on the server end.
+
+So <strong>we improved the server cache policies, and after that our score increased slightly.</strong>
+
+<h2>Bagisto's Core Web Vitals Scores</h2>
+Below are the scores which we have achieved:
+<ul>
+ 	<li>
+<h4>On Desktop</h4>
+</li>
+</ul>
+
+<p data-wp-editing="1"><img class="aligncenter wp-image-11652 size-large" src="https://bagisto.com/wp-content/uploads/2021/08/Screenshot-1024x498.png" alt="Google PageSpeed Insights desktop score of 91 for the Bagisto Velocity demo store" width="1024" height="498" /></p>
+
+<ul>
+ 	<li>
+<h4>On Mobile</h4>
+</li>
+</ul>
+
+<img class="aligncenter wp-image-11653 size-large" src="https://bagisto.com/wp-content/uploads/2021/08/Screenshot1-1024x503.png" alt="Google PageSpeed Insights mobile score of 87 for the Bagisto Velocity demo store" width="1024" height="503" />
+
+Thanks for giving your time and reading my article "<strong>How Bagisto Achieved 90+ Score in Google Core Web Vitals".</strong>
+
+Also for any further query please feel free to reach us at<a href="https://bagisto.uvdesk.com/en/customer/create-ticket/" target="_blank" rel="noopener"> https://bagisto.uvdesk.com/en/customer/create-ticket/</a>
+
+&nbsp;

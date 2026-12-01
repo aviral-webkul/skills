@@ -28,6 +28,12 @@ Step 2 - read the changelog, and treat it as the only source
 - Never invent anything the changelog does not say.
 - Entries tagged [feature] are features. Everything else is a fix or improvement.
 - Keep every issue number, such as #11441, and put it in <strong> tags.
+- List every [feature] entry by issue number before writing, for example
+  #11440, #11452, #11460. That list is the screenshot checklist for Step 8 —
+  every one of them gets a captured image in New Features. None is optional
+  and none is dropped for being hard to show; if a feature is genuinely not
+  visual (an API, a config-only toggle), say so explicitly in your summary
+  instead of silently skipping its screenshot.
 
 Step 3 - verify the claims against the code
 - The changelog is terse; confirm what each entry means before describing it.
@@ -42,9 +48,19 @@ Step 4 - write the post
   the "Overall ..." line, then h3 New Features / Improvements / Bug Fixes /
   Conclusion, h4 subsections, &nbsp; spacers, the closing boilerplate.
 - Indent every <li> with one space and one tab, as the previous file does.
+- Table of contents: the contents list is built from a heading class, not a
+  block in the post. Give every h3 and every h4 the class
+  class="wp-block-heading index-title", as the reference blog does, so each
+  main heading lists its sub-headings. Do not use bs-copy-index, and do not
+  add ids to the h4s. Keep an id on the h3s only if the previous note had one.
+  Example: <h4 class="wp-block-heading index-title">Cart and Checkout</h4>
 - Group fixes into h4 sections by area, for example Appearance, Images,
   Settings, Caching, Checkout, Catalogue.
 - End the fixes with the security-fixes line if the changelog has one.
+- Place each feature's <img> directly under its bullet(s) in New Features,
+  the way the previous release note places its screenshots. A feature
+  written up with no image placeholder is not done; add the placeholder now
+  and fill it in Step 8, rather than leaving it for a later pass.
 
 Step 5 - write in plain words
 - No code identifiers. Not swatch_value_url, not image_urls(), not config keys.
@@ -81,6 +97,17 @@ Step 7 - the banner
 - Save as WebP at the original dimensions. Compare old and new side by side.
 
 Step 8 - screenshots
+- Every [feature] entry from Step 2's checklist gets its own screenshot in
+  New Features. This is not optional and not best-effort: a feature bullet
+  with no image is an unfinished post, exactly like a feature left off the
+  checklist. Work the checklist in order and tick each one off as its image
+  lands.
+- Two or more [feature] entries that land on the same screen, such as two
+  fields added to one settings page, may share one screenshot — but say so,
+  and still cite both issue numbers against it. That is the only case where
+  one image stands for more than one checklist entry.
+- Fixes and improvements do not each need a screenshot; only [feature]
+  entries carry that requirement.
 - Start the app with workers. A single-worker server deadlocks under Playwright:
   PHP_CLI_SERVER_WORKERS=8 php artisan serve
 - Never pkill a pattern that matches your own command line; use artisan[ ]serve.
@@ -95,6 +122,9 @@ Step 8 - screenshots
 - Hide the sticky header if the clip would catch a sliver of it.
 - Clip height must fit above the page bottom, or the image comes out short.
 - Look at every screenshot before accepting it.
+- Before Step 9, check off the Step 2 checklist against the images captured.
+  A [feature] entry with no box ticked means going back to capture it, not
+  moving on without it.
 
 Step 9 - images for WordPress
 - Convert to lossless WebP. For UI screenshots it beats PNG and lossy WebP
@@ -124,6 +154,12 @@ Step 10 - the Yoast pass
   raises the sentence count, which lowers both percentages at once.
 - Splitting sentences can break other checks, so confirm afterwards that no
   three sentences in a row open with the same word.
+- Add at least one outbound link to another domain, such as the GitHub release
+  page, as a real <a href> in a sentence. Bare URLs are ignored.
+- Aim for 30 percent or more of sentences with a transition word (also, therefore,
+  as a result, for example, finally).
+- Use real HTML tags for headings, paragraphs, lists, links and images. Yoast
+  cannot see CAPITALISED lines or blank-line breaks.
 
 Step 11 - the three Yoast fields, which live outside the post body
 These are part of the deliverable, not an afterthought. Yoast scores them, and
@@ -150,6 +186,10 @@ copy-paste block, and never make the user ask.
 Finish
 - Run scripts/check.py one last time and report its output.
 - Confirm every changelog entry is represented, and no previous version remains.
+- Walk the Step 2 feature checklist one more time against the published New
+  Features section. Every [feature] issue number must resolve to an <img>
+  (its own, or a shared one per Step 8's rule) — report the checklist as
+  complete, or name the feature still missing one and why.
 - Confirm each image's declared width and height match the real file.
 - Deliver the blog file, the images, and all three Step 11 fields to paste.
 - Say plainly what you changed outside the blog: demo data seeded, settings

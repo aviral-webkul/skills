@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- In-post hero for the Buy Now post: the Buy Now lifecycle. Shoot at 1600x840 with shoot.cjs. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1600px; height: 840px; font-family: 'Inter', sans-serif; overflow: hidden; -webkit-font-smoothing: antialiased; }
+  .hero {
+    position: relative; width: 1600px; height: 840px; color: #fff;
+    background:
+      radial-gradient(820px 560px at 92% -12%, rgba(255, 138, 101, .30), transparent 62%),
+      radial-gradient(760px 520px at -8% 112%, rgba(255, 192, 120, .18), transparent 60%),
+      linear-gradient(140deg, #1b0f2e 0%, #2a1446 52%, #34174f 100%);
+  }
+  .dots {
+    position: absolute; inset: 0; opacity: .5;
+    background-image: radial-gradient(circle at 14px 14px, rgba(255, 196, 170, .14) 1.6px, transparent 2.2px);
+    background-size: 28px 28px;
+  }
+  .left { position: absolute; left: 96px; top: 232px; width: 720px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: 15px; letter-spacing: 3.5px; text-transform: uppercase; color: #ffb59e; font-weight: 700; }
+  .eyebrow::before { content: ""; width: 34px; height: 2px; background: #ff8a65; }
+  h1 { margin-top: 28px; font-size: 66px; line-height: 1.06; font-weight: 800; letter-spacing: -0.045em; font-variation-settings: 'opsz' 32; }
+  h1 .accent { display: block; background: linear-gradient(90deg, #ff8a65, #ffc078); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { margin-top: 28px; font-size: 22px; line-height: 1.55; color: #e3d2f0; max-width: 640px; }
+  .chips { margin-top: 38px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .chip { padding: 10px 18px; border: 1px solid rgba(255, 160, 130, .38); border-radius: 999px; font-size: 15px; color: #fbe9e2; background: rgba(52, 23, 79, .55); font-weight: 600; }
+  .chip code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; color: #ffc078; }
+
+  .flow {
+    position: absolute; right: 92px; top: 158px; width: 560px; padding: 34px 34px 30px;
+    border-radius: 22px; background: #ffffff; color: #1f1430;
+    box-shadow: 0 40px 90px rgba(10, 4, 20, .55), 0 6px 22px rgba(10, 4, 20, .35);
+  }
+  .flow h2 { font-size: 15px; letter-spacing: 2.5px; text-transform: uppercase; color: #8a6f9e; font-weight: 800; }
+  .step { position: relative; display: flex; gap: 18px; margin-top: 22px; }
+  .step:not(:last-child)::after { content: ""; position: absolute; left: 21px; top: 48px; bottom: -18px; width: 2px; background: repeating-linear-gradient(#e7dcef 0 6px, transparent 6px 11px); }
+  .num { flex: none; width: 44px; height: 44px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 800; color: #fff; background: linear-gradient(140deg, #ff8a65, #f2566b); box-shadow: 0 8px 18px rgba(242, 86, 107, .3); }
+  .step:last-child .num { background: linear-gradient(140deg, #34c38f, #1a9e72); box-shadow: 0 8px 18px rgba(26, 158, 114, .3); }
+  .body b { display: block; font-size: 19px; font-weight: 750; letter-spacing: -0.2px; color: #1f1430; }
+  .body span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.45; color: #6b5a7c; }
+  .body code { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13.5px; color: #c2410c; background: #fff3ec; padding: 1px 6px; border-radius: 6px; }
+  .carts { display: flex; gap: 10px; margin-top: 10px; }
+  .cart { flex: 1; border: 1.5px solid #ece4f2; border-radius: 12px; padding: 9px 12px; font-size: 13px; color: #4b3b5c; }
+  .cart strong { display: block; font-size: 12px; letter-spacing: 1.4px; text-transform: uppercase; color: #8a6f9e; margin-bottom: 4px; }
+  .cart.buy { border-color: #ffc3ad; background: #fff7f3; }
+  .cart.buy strong { color: #d9480f; }
+  .footer-tag { position: absolute; left: 96px; bottom: 44px; font-size: 16px; color: #b49cc8; letter-spacing: .3px; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="dots"></div>
+
+  <div class="left">
+    <div class="eyebrow">Bagisto 2.5.1 · Checkout</div>
+    <h1>Buy Now checks out <span class="accent">on its own cart</span></h1>
+    <div class="sub">The shopper's cart keeps every product it held. Each Buy Now runs on a separate cart until the order completes.</div>
+    <div class="chips">
+      <div class="chip">One cart per Buy Now</div>
+      <div class="chip">Encrypted <code>buy_now</code> token</div>
+      <div class="chip">Every payment gateway</div>
+    </div>
+  </div>
+
+  <div class="flow">
+    <h2>The Buy Now lifecycle</h2>
+
+    <div class="step">
+      <div class="num">1</div>
+      <div class="body">
+        <b>The shopper clicks Buy Now</b>
+        <span>Bagisto creates a separate cart and mirrors the product into the shopper's cart.</span>
+        <div class="carts">
+          <div class="cart"><strong>Shopper's cart</strong>Air fryer, microwave, watch</div>
+          <div class="cart buy"><strong>Buy Now cart</strong>Watch only</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">2</div>
+      <div class="body">
+        <b>Checkout opens on the Buy Now cart</b>
+        <span>The URL carries an encrypted <code>buy_now</code> token, never the cart ID.</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">3</div>
+      <div class="body">
+        <b>The gateway keeps the same cart</b>
+        <span>Payment routes carry the <code>cart.buy_now</code> middleware there and back.</span>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">4</div>
+      <div class="body">
+        <b>The order completes</b>
+        <span>Bagisto removes the watch from the shopper's cart, which looks as it did before.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-tag">bagisto.com · open source ecommerce</div>
+</div>
+</body>
+</html>

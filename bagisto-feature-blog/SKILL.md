@@ -71,6 +71,9 @@ SEO pass (Yoast style)
 - Add the keyphrase to several H2 and H3 subheadings.
 - Add the keyphrase to a subset of image alt tags, not all.
 - Add internal links to other posts on the same domain.
+- Add at least one outbound link to an official source on another domain, as a real <a href> inside a sentence. Bare URLs do not count.
+- Put 30 percent or more of the sentences behind a transition word (also, therefore, as a result, for example, finally).
+- Write headings, paragraphs, lists, links and images as real HTML tags. Yoast cannot see CAPITALISED lines, blank-line breaks or "alt text:" lines.
 - Keep passive voice under 10 percent; prefer active voice.
 - Keep paragraphs short and trim over-long sentences.
 - Do not change image src paths the user has already set.

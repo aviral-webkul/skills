@@ -1,0 +1,108 @@
+<meta charset="utf-8">
+<!--
+  Hero-banner RECIPE, not a reusable asset. Screenshot at 1600x840.
+
+  Keep: the layout (eyebrow / headline / sub / chips on the left, a product-UI
+  mock on the right, footer tag bottom-left), the depth treatment, the type scale.
+
+  Replace per post: every string below, and the whole palette — reusing the
+  previous banner's colours is called out as a red flag in SKILL.md. Swap the
+  right-hand mock for whatever UI the post is about; the sign-in card here is
+  only what this example happened to need.
+
+  The copy must name the product the post is about. Do not leave another
+  Webkul product's wording in place when adapting this file.
+-->
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1600px; height: 840px; font-family: 'Segoe UI', 'Inter', -apple-system, sans-serif; overflow: hidden; }
+  .hero {
+    position: relative; width: 1600px; height: 840px;
+    background:
+      radial-gradient(900px 600px at 88% -10%, rgba(56,189,248,.28), transparent 60%),
+      radial-gradient(800px 560px at -5% 110%, rgba(45,212,191,.22), transparent 60%),
+      linear-gradient(135deg, #071b2e 0%, #0b2a46 48%, #0d3a55 100%);
+    display: flex; align-items: center; padding: 0 96px; color: #fff;
+  }
+  .grid-lines {
+    position: absolute; inset: 0; opacity: .25;
+    background-image: linear-gradient(rgba(148,203,255,.09) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148,203,255,.09) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .left { position: relative; z-index: 2; width: 760px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 15px; letter-spacing: 3.5px; text-transform: uppercase;
+    color: #7dd3fc; font-weight: 600; margin-bottom: 28px;
+  }
+  .eyebrow::before { content: ""; width: 34px; height: 2px; background: #38bdf8; }
+  h1 { font-size: 64px; line-height: 1.08; font-weight: 800; letter-spacing: -1.5px; }
+  h1 .accent { background: linear-gradient(90deg, #5eead4, #38bdf8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { margin-top: 26px; font-size: 22px; line-height: 1.55; color: #b7d3e8; max-width: 620px; }
+  .chips { margin-top: 38px; display: flex; gap: 12px; }
+  .chip {
+    padding: 10px 18px; border: 1px solid rgba(125,211,252,.35); border-radius: 999px;
+    font-size: 15px; color: #dbeefe; background: rgba(13,58,85,.45); font-weight: 600;
+  }
+  .card-zone { position: absolute; right: 90px; top: 50%; transform: translateY(-50%) rotate(-2deg); z-index: 2; }
+  .login-card {
+    width: 470px; background: #ffffff; border-radius: 18px; padding: 44px 42px 38px;
+    box-shadow: 0 40px 90px rgba(2,12,27,.55), 0 6px 22px rgba(2,12,27,.35);
+    color: #1e293b;
+  }
+  .login-card h2 { font-size: 26px; font-weight: 700; color: #0f172a; }
+  .login-card p { margin-top: 6px; font-size: 14px; color: #64748b; }
+  .field { margin-top: 20px; }
+  .field label { font-size: 12.5px; font-weight: 600; color: #475569; }
+  .field .box { margin-top: 7px; height: 44px; border: 1px solid #e2e8f0; border-radius: 9px; background: #f8fafc; }
+  .btn { margin-top: 24px; height: 48px; border-radius: 9px; background: #7c3aed; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 600; font-size: 15.5px; }
+  .divider { display: flex; align-items: center; gap: 14px; margin: 22px 0 18px; color: #94a3b8; font-size: 11.5px; letter-spacing: 2px; }
+  .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: #e2e8f0; }
+  .ms-btn {
+    height: 50px; border: 1.5px solid #cbd5e1; border-radius: 9px;
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    font-weight: 600; font-size: 15.5px; color: #0f172a; background: #fff;
+    box-shadow: 0 0 0 5px rgba(56,189,248,.16);
+  }
+  .ms-logo { display: grid; grid-template-columns: 10px 10px; grid-template-rows: 10px 10px; gap: 2px; }
+  .ms-logo span:nth-child(1){background:#f25022}.ms-logo span:nth-child(2){background:#7fba00}
+  .ms-logo span:nth-child(3){background:#00a4ef}.ms-logo span:nth-child(4){background:#ffb900}
+  .shield {
+    position: absolute; right: -34px; top: -34px; width: 92px; height: 92px; border-radius: 24px;
+    background: linear-gradient(135deg, #14b8a6, #0284c7);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 18px 40px rgba(2,132,199,.45); transform: rotate(6deg);
+  }
+  .footer-tag { position: absolute; left: 96px; bottom: 44px; z-index: 2; font-size: 16px; color: #7fa8c7; letter-spacing: .3px; }
+</style>
+<div class="hero">
+  <div class="grid-lines"></div>
+  <div class="left">
+    <div class="eyebrow">Bagisto · Open Source</div>
+    <h1>Microsoft SSO<br><span class="accent">One identity for your store</span></h1>
+    <div class="sub">Sign in to Bagisto admin with Microsoft Entra ID — MFA, conditional access, and instant offboarding, on your open-source eCommerce platform.</div>
+    <div class="chips">
+      <div class="chip">OAuth 2.0 + PKCE</div>
+      <div class="chip">Entra ID / Azure AD</div>
+      <div class="chip">Open Source</div>
+    </div>
+  </div>
+  <div class="card-zone">
+    <div class="login-card">
+      <div class="shield">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>
+        </svg>
+      </div>
+      <h2>Sign In</h2>
+      <p>Sign in to your account to continue</p>
+      <div class="field"><label>Email Address</label><div class="box"></div></div>
+      <div class="field"><label>Password</label><div class="box"></div></div>
+      <div class="btn">Sign In</div>
+      <div class="divider">OR</div>
+      <div class="ms-btn"><span class="ms-logo"><span></span><span></span><span></span><span></span></span> Sign in with Microsoft</div>
+    </div>
+  </div>
+  <div class="footer-tag">bagisto.com · open-source eCommerce</div>
+</div>
